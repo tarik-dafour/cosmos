@@ -82,10 +82,13 @@ function resolveShot(shot, objects, camOut, lookOut) {
 
 const SHOTS = [
   { cam: [8, 4, 22], look: [0, 0.4, 0], fov: 46, sun: 0.35, galaxy: 0, bang: 0, system: 0.45, hole: 0, creatures: 0, life: 0 },
+  { cam: [12, 6, 32], look: [0, 0.3, 0], fov: 46, sun: 0.65, galaxy: 0, bang: 0, system: 0.6, hole: 0, creatures: 0, life: 0 },
   { cam: [20, 22, 72], look: [0, 0, 0], fov: 48, sun: 1, galaxy: 0, bang: 0, system: 1, hole: 0, creatures: 0, life: 0 },
   { target: 'earth', distance: 6.2, lift: 2.2, fov: 38, sun: 0.45, galaxy: 0, bang: 0, system: 1, hole: 0, creatures: 0.85, life: 0 },
   { target: 'station', offset: [3.4, 1.8, 8.6], lookOffset: [-2.1, 0.15, 0], fov: 36, sun: 0, galaxy: 0, bang: 0, system: 0, hole: 0, creatures: 0, life: 1 },
-  { cam: [28, 36, 110], look: [4, 1, 0], fov: 50, sun: 0.7, galaxy: 0, bang: 0, system: 0.7, hole: 0, creatures: 0, life: 0 }
+  { cam: [24, 28, 88], look: [2, 0.8, 0], fov: 48, sun: 0.8, galaxy: 0, bang: 0, system: 0.85, hole: 0, creatures: 0, life: 0 },
+  { cam: [28, 36, 114], look: [4, 1, 0], fov: 50, sun: 0.6, galaxy: 0, bang: 0, system: 0.65, hole: 0, creatures: 0, life: 0 },
+  { cam: [18, 22, 82], look: [1.5, 0.5, 0], fov: 46, sun: 0.8, galaxy: 0, bang: 0, system: 0.75, hole: 0, creatures: 0, life: 0 }
 ]
 
 export function createExperience(canvas) {
@@ -164,7 +167,7 @@ export function createExperience(canvas) {
       p.scale.setScalar(Math.max(0.001, system))
     })
     objects.orbits.forEach((o) => {
-      o.visible = system > 0.7 && progress > 0.15 && progress < 0.42
+      o.visible = system > 0.6 && progress > 0.18 && progress < 0.48
       o.material.opacity = clamp((system - 0.55) * 0.4, 0, 0.16)
     })
     objects.belt.visible = false
@@ -216,9 +219,6 @@ export function createExperience(canvas) {
     setChapter(i) {
       chapter = i
     },
-    shouldFlash() {
-      return false
-    },
     tick,
     pick() {
       if (progress < 0.12 || progress > 0.55) return null
@@ -241,12 +241,12 @@ export function createExperience(canvas) {
 }
 
 const PLANET_META = {
-  mercury: { name: 'mercury', label: 'Mercure', chapter: 1 },
-  venus: { name: 'venus', label: 'Vénus', chapter: 1 },
-  earth: { name: 'earth', label: 'Terre', chapter: 1 },
-  mars: { name: 'mars', label: 'Mars', chapter: 1 },
-  jupiter: { name: 'jupiter', label: 'Jupiter', chapter: 1 },
-  saturn: { name: 'saturn', label: 'Saturne', chapter: 1 },
-  uranus: { name: 'uranus', label: 'Uranus', chapter: 1 },
-  neptune: { name: 'neptune', label: 'Neptune', chapter: 1 }
+  mercury: { name: 'mercury', label: 'Mercure', chapter: 2 },
+  venus: { name: 'venus', label: 'Vénus', chapter: 2 },
+  earth: { name: 'earth', label: 'Terre', chapter: 2 },
+  mars: { name: 'mars', label: 'Mars', chapter: 2 },
+  jupiter: { name: 'jupiter', label: 'Jupiter', chapter: 2 },
+  saturn: { name: 'saturn', label: 'Saturne', chapter: 2 },
+  uranus: { name: 'uranus', label: 'Uranus', chapter: 2 },
+  neptune: { name: 'neptune', label: 'Neptune', chapter: 2 }
 }

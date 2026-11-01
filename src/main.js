@@ -21,9 +21,15 @@ window.__xp = experience
 ui.bindCursor()
 
 const replay = document.getElementById('replay')
-replay.addEventListener('click', () => {
-  lenis.scrollTo(0, { duration: 2.2 })
-})
+if (replay) {
+  replay.addEventListener('click', () => {
+    if (outroVideo) {
+      outroVideo.pause()
+      outroVideo.currentTime = 0
+    }
+    lenis.scrollTo(0, { duration: 2.2 })
+  })
+}
 
 ui.railDots.forEach((dot) => {
   dot.addEventListener('click', () => {
@@ -50,6 +56,103 @@ const getChapterIndex = (progress) => {
 
 let lastChapter = -1
 
+const outroVideo = document.getElementById('outro-video')
+const unmuteBtn = document.getElementById('video-unmute-btn')
+
+const updateUnmuteBtn = () => {
+  if (!unmuteBtn || !outroVideo) return
+  if (!outroVideo.muted && !outroVideo.paused) {
+    unmuteBtn.classList.add('is-hidden')
+  } else if (outroVideo.muted && !outroVideo.paused) {
+    unmuteBtn.classList.remove('is-hidden')
+  } else if (outroVideo.paused) {
+    unmuteBtn.classList.add('is-hidden')
+  }
+}
+
+if (unmuteBtn && outroVideo) {
+  unmuteBtn.addEventListener('click', (e) => {
+    e.stopPropagation()
+    outroVideo.muted = false
+    outroVideo.play().catch(() => {})
+    unmuteBtn.classList.add('is-hidden')
+    audio.duck?.(true)
+  })
+}
+
+if (outroVideo) {
+  outroVideo.addEventListener('play', () => {
+    updateUnmuteBtn()
+    if (!outroVideo.muted) audio.duck?.(true)
+  })
+  outroVideo.addEventListener('pause', () => {
+    updateUnmuteBtn()
+    audio.duck?.(false)
+  })
+  outroVideo.addEventListener('volumechange', () => {
+    updateUnmuteBtn()
+    if (outroVideo.muted || outroVideo.paused) {
+      audio.duck?.(false)
+    } else {
+      audio.duck?.(true)
+    }
+  })
+}
+
+let isPlayingOutro = false
+
+const playOutroVideo = async () => {
+  if (!outroVideo) return
+  if (outroVideo.ended || outroVideo.currentTime >= (outroVideo.duration || 12) - 0.3) {
+    outroVideo.currentTime = 0
+  }
+  try {
+    await outroVideo.play()
+    updateUnmuteBtn()
+  } catch (err) {
+    // Autoplay blocked with audio by browser -> play muted automatically without click
+    outroVideo.muted = true
+    try {
+      await outroVideo.play()
+      updateUnmuteBtn()
+    } catch (e) {
+      console.warn('Autoplay error:', e)
+    }
+  }
+}
+
+const stopOutroVideo = () => {
+  if (!outroVideo) return
+  if (!outroVideo.paused) {
+    outroVideo.pause()
+  }
+  updateUnmuteBtn()
+}
+
+// IntersectionObserver triggers as soon as outro section scrolls into view
+const outroSection = document.getElementById('ch-7')
+if (outroSection && outroVideo) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.22) {
+          if (!isPlayingOutro) {
+            isPlayingOutro = true
+            playOutroVideo()
+          }
+        } else if (!entry.isIntersecting || entry.intersectionRatio < 0.08) {
+          if (isPlayingOutro) {
+            isPlayingOutro = false
+            stopOutroVideo()
+          }
+        }
+      })
+    },
+    { threshold: [0, 0.08, 0.22, 0.5] }
+  )
+  observer.observe(outroSection)
+}
+
 const frame = (time) => {
   lenis.raf(time)
   const t = getScrollProgress()
@@ -58,7 +161,21 @@ const frame = (time) => {
   experience.setChapter(chapter)
   ui.setProgress(t)
   if (chapter !== lastChapter) {
-    ui.setChapter(chapter, () => audio.pulse())
+    ui.setChapter(chapter, () => audio.pulse(chapter))
+    audio.setChapter?.(chapter)
+    if (outroVideo) {
+      if (chapter === 7) {
+        if (!isPlayingOutro) {
+          isPlayingOutro = true
+          playOutroVideo()
+        }
+      } else {
+        if (isPlayingOutro) {
+          isPlayingOutro = false
+          stopOutroVideo()
+        }
+      }
+    }
     lastChapter = chapter
   }
   experience.tick(0.016)

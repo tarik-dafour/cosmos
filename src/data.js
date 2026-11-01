@@ -1,9 +1,12 @@
 export const CHAPTERS = [
-  { id: 'intro', label: '00 — Introduction', caption: ['L’espace', 'Un endroit très grand'] },
+  { id: 'cover', label: 'Présentation', caption: ['COSMOS', 'Présentation'] },
+  { id: 'intro', label: '00 — Introduction', caption: ['Introduction', 'Bonjour à tous'] },
   { id: 'space', label: '01 — L’espace', caption: ['L’Univers', 'Planètes, étoiles, galaxies'] },
   { id: 'creatures', label: '02 — Créatures spatiales', caption: ['Extraterrestres', 'Existence non prouvée'] },
   { id: 'life', label: '03 — La vie dans l’espace', caption: ['Astronautes', 'Fusées et stations'] },
-  { id: 'end', label: '04 — Conclusion', caption: ['Sommes-nous seuls ?', 'La question reste ouverte'] }
+  { id: 'conclusion', label: '04 — Conclusion', caption: ['Conclusion', 'Un monde de mystères'] },
+  { id: 'end', label: 'Épilogue', caption: ['Sommes-nous seuls ?', 'La question reste ouverte'] },
+  { id: 'thanks', label: 'Remerciements', caption: ['Merci pour votre attention', 'Vidéo de fin'] }
 ]
 
 export const PLANETS = {

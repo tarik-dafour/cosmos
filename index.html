@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>COSMOS — L'espace et les créatures spatiales</title>
+    <title>L'espace et les créatures spatiales</title>
     <meta
       name="description"
       content="Une présentation interactive sur l'espace, les extraterrestres et la vie dans l'Univers."
@@ -64,11 +64,14 @@
     </header>
 
     <nav id="rail" aria-label="Chapitres">
-      <button class="rail-dot is-active" data-target="0" aria-label="Introduction"></button>
-      <button class="rail-dot" data-target="1" aria-label="L'espace"></button>
-      <button class="rail-dot" data-target="2" aria-label="Les créatures spatiales"></button>
-      <button class="rail-dot" data-target="3" aria-label="La vie dans l'espace"></button>
-      <button class="rail-dot" data-target="4" aria-label="Conclusion"></button>
+      <button class="rail-dot is-active" data-target="0" aria-label="Présentation"></button>
+      <button class="rail-dot" data-target="1" aria-label="Introduction"></button>
+      <button class="rail-dot" data-target="2" aria-label="L'espace"></button>
+      <button class="rail-dot" data-target="3" aria-label="Les créatures spatiales"></button>
+      <button class="rail-dot" data-target="4" aria-label="La vie dans l'espace"></button>
+      <button class="rail-dot" data-target="5" aria-label="Conclusion"></button>
+      <button class="rail-dot" data-target="6" aria-label="Question finale"></button>
+      <button class="rail-dot" data-target="7" aria-label="Remerciements"></button>
     </nav>
 
     <div id="progress"><div id="progress-fill"></div></div>
@@ -76,15 +79,20 @@
     <main id="scroll-root">
       <section class="chapter" data-index="0" id="ch-0">
         <div class="chapter-inner center">
-          <p class="kicker reveal">00 — Introduction</p>
           <h1 class="display reveal">
-            L'espace et les<br /><em>créatures spatiales</em>
+            <span class="title-line">L'espace et les</span><br />
+            <span class="title-line"><em>créatures spatiales</em></span>
           </h1>
-          <p class="lede reveal">
-            Bonjour à tous. Aujourd'hui, je vais vous parler de l'espace et des créatures spatiales.
-            L'espace est un endroit très grand et très intéressant. Il contient beaucoup de choses
-            que nous ne connaissons pas encore.
-          </p>
+          <div class="presentation-credits reveal">
+            <div class="credits-members">
+              <span class="member-name">FATIMA ZAHRA AIT DAFOUR</span>
+              <span class="credits-star" aria-hidden="true">✦</span>
+              <span class="member-name">HAJAR BOUALI</span>
+              <span class="credits-star" aria-hidden="true">✦</span>
+              <span class="member-name">BOUCHRA AOUTOF</span>
+            </div>
+            <div class="credits-year">2026 / 2027</div>
+          </div>
           <div class="scroll-hint reveal">
             <span>Défiler pour commencer</span>
             <i></i>
@@ -93,8 +101,18 @@
       </section>
 
       <section class="chapter" data-index="1" id="ch-1">
+        <div class="chapter-inner center">
+          <h2 class="reveal">Introduction</h2>
+          <p class="lede reveal">
+            Bonjour à tous. Aujourd'hui, je vais vous parler de l'espace et des créatures spatiales.
+            L'espace est un endroit très grand et très intéressant. Il contient beaucoup de choses
+            que nous ne connaissons pas encore.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="2" id="ch-2">
         <div class="chapter-inner left">
-          <p class="kicker reveal">01 — Texte 1</p>
           <h2 class="reveal">L'espace</h2>
           <p class="lede reveal">
             L'espace est très grand. Il se trouve au-dessus de la Terre. Dans l'espace, il y a des
@@ -108,9 +126,8 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="2" id="ch-2">
+      <section class="chapter" data-index="3" id="ch-3">
         <div class="chapter-inner right">
-          <p class="kicker reveal">02 — Texte 2</p>
           <h2 class="reveal">Les créatures spatiales</h2>
           <p class="lede reveal">
             Les créatures spatiales sont aussi appelées les extraterrestres. Ce sont des êtres qui
@@ -125,9 +142,8 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="3" id="ch-3">
+      <section class="chapter" data-index="4" id="ch-4">
         <div class="chapter-inner left">
-          <p class="kicker reveal">03 — Texte 3</p>
           <h2 class="reveal">La vie dans l'espace</h2>
           <p class="lede reveal">
             Dans l'espace, la vie est très différente de la vie sur Terre. Il n'y a pas d'air que
@@ -141,23 +157,70 @@
         </div>
       </section>
 
-      <section class="chapter epilogue" data-index="4" id="ch-4">
+      <section class="chapter" data-index="5" id="ch-5">
         <div class="chapter-inner center">
-          <p class="kicker reveal">04 — Conclusion</p>
-          <h2 class="display reveal">
-            Sommes-nous<br /><em>seuls ?</em>
-          </h2>
+          <h2 class="reveal">Conclusion</h2>
           <p class="lede reveal">
             Pour conclure, l'espace est un monde très grand et plein de mystères. Les scientifiques
             continuent à l'étudier pour mieux le comprendre. Les créatures spatiales restent un sujet
             intéressant, mais leur existence n'est pas encore prouvée.
           </p>
+        </div>
+      </section>
+
+      <section class="chapter epilogue" data-index="6" id="ch-6">
+        <div class="chapter-inner center">
           <p class="question reveal">
             À votre avis, sommes-nous seuls dans l'Univers, ou existe-t-il d'autres formes de vie
             dans l'espace ?
           </p>
-          <p class="end-mark reveal">COSMOS — Fin de la présentation</p>
-          <button id="replay" class="replay reveal" type="button">Recommencer</button>
+          <div class="scroll-hint epilogue-hint reveal">
+            <span>Découvrir la conclusion</span>
+            <i></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter outro" data-index="7" id="ch-7">
+        <div class="chapter-inner center outro-inner">
+          <p class="kicker reveal">Remerciements</p>
+          <h2 class="outro-title reveal">Merci pour votre <em>attention</em></h2>
+          <div class="video-container reveal">
+            <div class="video-ambient-glow" aria-hidden="true"></div>
+            <div class="video-card">
+              <div class="video-topbar">
+                <div class="video-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="video-title">COSMOS — Clôture</span>
+                <span class="video-format">Vidéo finale</span>
+              </div>
+              <div class="video-frame">
+                <video
+                  id="outro-video"
+                  src="/videos/space-video.mp4"
+                  playsinline
+                  loop
+                  controls
+                  preload="auto"
+                ></video>
+                <button id="video-unmute-btn" class="video-unmute-btn is-hidden" type="button" aria-label="Activer le son de la vidéo">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <span>Activer le son</span>
+                </button>
+              </div>
+            </div>
+            <div class="video-credits">
+              <p class="credits-names">✦ Fatima Zahra Ait Dafour • Hajar Bouali • Bouchra Aoutof ✦</p>
+              <p class="credits-year-tag">2026 / 2027</p>
+            </div>
+          </div>
+          <button id="replay" class="replay reveal" type="button">
+            ↺ Recommencer la présentation
+          </button>
         </div>
       </section>
     </main>

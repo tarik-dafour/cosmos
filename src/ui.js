@@ -65,11 +65,20 @@ export function createUI() {
       mouse.tx = e.clientX
       mouse.ty = e.clientY
     })
-    const hoverables = document.querySelectorAll('button, .replay, a')
+    const hoverables = document.querySelectorAll('button, .replay, a, .member-name')
     hoverables.forEach((el) => {
       el.addEventListener('mouseenter', () => cursor.classList.add('is-hover'))
       el.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'))
     })
+    const videoCard = document.querySelector('.video-card')
+    if (videoCard) {
+      videoCard.addEventListener('mouseenter', () => {
+        cursor.style.opacity = '0'
+      })
+      videoCard.addEventListener('mouseleave', () => {
+        cursor.style.opacity = '1'
+      })
+    }
     const tick = () => {
       mouse.x += (mouse.tx - mouse.x) * 0.18
       mouse.y += (mouse.ty - mouse.y) * 0.18
