@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>L'espace et les créatures spatiales</title>
+    <title>COSMOS — Une odyssée à travers l'infini</title>
     <meta
       name="description"
-      content="Une présentation interactive sur l'espace, les extraterrestres et la vie dans l'Univers."
+      content="Une présentation cinématographique de l'univers : le Big Bang, le Soleil, les planètes, et les trous noirs. Un voyage interactif en français."
     />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23050505'/><circle cx='50' cy='50' r='10' fill='%23f4d19b'/><circle cx='50' cy='50' r='22' fill='none' stroke='%23f4d19b' stroke-width='1.4' opacity='.55'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +24,7 @@
           <span></span>
         </div>
         <p class="loader-brand">COSMOS</p>
-        <p class="loader-status" id="loader-status">Ouverture de l'univers</p>
+        <p class="loader-status" id="loader-status">Initialisation de la mission</p>
         <div class="loader-bar">
           <div id="loader-fill"></div>
         </div>
@@ -32,10 +32,6 @@
       </div>
     </div>
 
-    <div id="stage">
-      <div class="bg-layer is-on" style="background-image: url('/bg/bg-intro.jpg')"></div>
-      <div id="bg-shade"></div>
-    </div>
     <canvas id="webgl"></canvas>
     <div id="grain"></div>
     <div id="vignette"></div>
@@ -51,7 +47,7 @@
         <span class="hud-orb"></span>
         <span>COSMOS</span>
       </div>
-      <div class="hud-chapter" id="hud-chapter">00 — Introduction</div>
+      <div class="hud-chapter" id="hud-chapter">00 — Prologue</div>
       <div class="hud-actions">
         <button id="sound-btn" type="button" aria-label="Activer le son">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -64,14 +60,21 @@
     </header>
 
     <nav id="rail" aria-label="Chapitres">
-      <button class="rail-dot is-active" data-target="0" aria-label="Présentation"></button>
-      <button class="rail-dot" data-target="1" aria-label="Introduction"></button>
-      <button class="rail-dot" data-target="2" aria-label="L'espace"></button>
-      <button class="rail-dot" data-target="3" aria-label="Les créatures spatiales"></button>
-      <button class="rail-dot" data-target="4" aria-label="La vie dans l'espace"></button>
-      <button class="rail-dot" data-target="5" aria-label="Conclusion"></button>
-      <button class="rail-dot" data-target="6" aria-label="Question finale"></button>
-      <button class="rail-dot" data-target="7" aria-label="Remerciements"></button>
+      <button class="rail-dot is-active" data-target="0" aria-label="Prologue"></button>
+      <button class="rail-dot" data-target="1" aria-label="Le Big Bang"></button>
+      <button class="rail-dot" data-target="2" aria-label="La Voie lactée"></button>
+      <button class="rail-dot" data-target="3" aria-label="Le Soleil"></button>
+      <button class="rail-dot" data-target="4" aria-label="Le système solaire"></button>
+      <button class="rail-dot" data-target="5" aria-label="Mercure"></button>
+      <button class="rail-dot" data-target="6" aria-label="Vénus"></button>
+      <button class="rail-dot" data-target="7" aria-label="La Terre"></button>
+      <button class="rail-dot" data-target="8" aria-label="La Lune"></button>
+      <button class="rail-dot" data-target="9" aria-label="Mars"></button>
+      <button class="rail-dot" data-target="10" aria-label="Jupiter"></button>
+      <button class="rail-dot" data-target="11" aria-label="Saturne"></button>
+      <button class="rail-dot" data-target="12" aria-label="Les confins"></button>
+      <button class="rail-dot" data-target="13" aria-label="Trou noir"></button>
+      <button class="rail-dot" data-target="14" aria-label="Épilogue"></button>
     </nav>
 
     <div id="progress"><div id="progress-fill"></div></div>
@@ -79,148 +82,244 @@
     <main id="scroll-root">
       <section class="chapter" data-index="0" id="ch-0">
         <div class="chapter-inner center">
+          <p class="kicker reveal">00 — Prologue</p>
           <h1 class="display reveal">
-            <span class="title-line">L'espace et les</span><br />
-            <span class="title-line"><em>créatures spatiales</em></span>
+            Avant le<br /><em>temps</em>
           </h1>
-          <div class="presentation-credits reveal">
-            <div class="credits-members">
-              <span class="member-name">FATIMA ZAHRA AIT DAFOUR</span>
-              <span class="credits-star" aria-hidden="true">✦</span>
-              <span class="member-name">HAJAR BOUALI</span>
-              <span class="credits-star" aria-hidden="true">✦</span>
-              <span class="member-name">BOUCHRA AOUTOF</span>
-            </div>
-            <div class="credits-year">2026 / 2027</div>
-          </div>
+          <p class="lede reveal">
+            Un voyage silencieux à travers 13,8 milliards d'années.<br />
+            Laissez le ciel se raconter.
+          </p>
           <div class="scroll-hint reveal">
-            <span>Défiler pour commencer</span>
+            <span>Défiler pour partir</span>
             <i></i>
           </div>
         </div>
       </section>
 
       <section class="chapter" data-index="1" id="ch-1">
-        <div class="chapter-inner center">
-          <h2 class="reveal">Introduction</h2>
+        <div class="chapter-inner left">
+          <p class="kicker reveal">01 — Origine</p>
+          <h2 class="reveal">Le Big Bang</h2>
           <p class="lede reveal">
-            Bonjour à tous. Aujourd'hui, je vais vous parler de l'espace et des créatures spatiales.
-            L'espace est un endroit très grand et très intéressant. Il contient beaucoup de choses
-            que nous ne connaissons pas encore.
+            Tout l'univers tenait dans un point. Puis l'espace, le temps et la lumière
+            ont surgi d'un seul souffle. Ce n'est pas une explosion <em>dans</em> le vide —
+            c'est le vide qui s'est allumé.
           </p>
+          <ul class="stats">
+            <li class="reveal"><strong>13,8</strong><span>milliards d'années</span></li>
+            <li class="reveal"><strong>10<sup>32</sup></strong><span>kelvins à l'aube</span></li>
+            <li class="reveal"><strong>∞</strong><span>possibilités</span></li>
+          </ul>
         </div>
       </section>
 
       <section class="chapter" data-index="2" id="ch-2">
-        <div class="chapter-inner left">
-          <h2 class="reveal">L'espace</h2>
+        <div class="chapter-inner right">
+          <p class="kicker reveal">02 — Architecture</p>
+          <h2 class="reveal">La Voie lactée</h2>
           <p class="lede reveal">
-            L'espace est très grand. Il se trouve au-dessus de la Terre. Dans l'espace, il y a des
-            planètes, des étoiles, des galaxies et des lunes. La Terre est notre planète. Le Soleil
-            est une étoile qui donne de la lumière et de la chaleur.
+            Quatre cents milliards d'étoiles, un bras spiral, un halo de matière noire.
+            Notre galaxie tourne comme un disque de lumière — et nous habitons
+            l'un de ses faubourgs.
           </p>
-          <p class="lede reveal">
-            L'espace est très important pour les scientifiques, car ils veulent découvrir ses secrets.
-            Il y a encore beaucoup de choses à apprendre sur l'Univers.
-          </p>
+          <blockquote class="reveal">
+            « Le cosmos est en nous. Nous sommes faits de poussière d'étoiles. »
+            <cite>Carl Sagan</cite>
+          </blockquote>
         </div>
       </section>
 
       <section class="chapter" data-index="3" id="ch-3">
-        <div class="chapter-inner right">
-          <h2 class="reveal">Les créatures spatiales</h2>
+        <div class="chapter-inner left">
+          <p class="kicker reveal">03 — L'étoile</p>
+          <h2 class="reveal">Le Soleil</h2>
           <p class="lede reveal">
-            Les créatures spatiales sont aussi appelées les extraterrestres. Ce sont des êtres qui
-            pourraient vivre sur d'autres planètes. Dans les films, les extraterrestres ont souvent
-            des formes et des couleurs différentes. Mais dans la réalité, nous ne savons pas à quoi
-            ils ressemblent.
+            Une sphère de plasma en fusion. Chaque seconde, 600 millions de tonnes
+            d'hydrogène deviennent lumière. Sans elle, pas de matin, pas de chlorophylle,
+            pas de nous.
           </p>
-          <p class="lede reveal">
-            Les scientifiques cherchent des signes de vie dans l'espace. Jusqu'à aujourd'hui, ils
-            n'ont pas trouvé de preuve claire de l'existence des extraterrestres.
-          </p>
+          <ul class="stats">
+            <li class="reveal"><strong>1,4</strong><span>million de km</span></li>
+            <li class="reveal"><strong>15</strong><span>millions °C au cœur</span></li>
+            <li class="reveal"><strong>4,6</strong><span>milliards d'années</span></li>
+          </ul>
         </div>
       </section>
 
       <section class="chapter" data-index="4" id="ch-4">
-        <div class="chapter-inner left">
-          <h2 class="reveal">La vie dans l'espace</h2>
+        <div class="chapter-inner center">
+          <p class="kicker reveal">04 — Le ballet</p>
+          <h2 class="reveal">Le système solaire</h2>
           <p class="lede reveal">
-            Dans l'espace, la vie est très différente de la vie sur Terre. Il n'y a pas d'air que
-            les humains peuvent respirer librement. Les astronautes portent des vêtements spéciaux
-            pour se protéger. Ils voyagent dans des fusées et travaillent dans des stations spatiales.
+            Huit mondes, des milliards de roches, une horloge gravitationnelle
+            qui n'a jamais manqué une mesure depuis plus de quatre milliards d'années.
           </p>
-          <p class="lede reveal">
-            Les scientifiques étudient aussi d'autres planètes pour chercher des traces de vie.
-            Peut-être qu'un jour, nous découvrirons de nouvelles choses sur la vie dans l'Univers.
-          </p>
+          <p class="hint reveal">Chaque planète est un personnage. Approchez.</p>
         </div>
       </section>
 
       <section class="chapter" data-index="5" id="ch-5">
-        <div class="chapter-inner center">
-          <h2 class="reveal">Conclusion</h2>
+        <div class="chapter-inner right">
+          <p class="kicker reveal">05 — Mercure</p>
+          <h2 class="reveal">Le messager</h2>
           <p class="lede reveal">
-            Pour conclure, l'espace est un monde très grand et plein de mystères. Les scientifiques
-            continuent à l'étudier pour mieux le comprendre. Les créatures spatiales restent un sujet
-            intéressant, mais leur existence n'est pas encore prouvée.
+            Le plus proche du feu. Un jour dure 176 jours terrestres.
+            Le jour brûle à 430 °C, la nuit plonge à −180 °C. Aucune atmosphère
+            pour adoucir le contraste.
           </p>
+          <ul class="stats">
+            <li class="reveal"><strong>88</strong><span>jours d'orbite</span></li>
+            <li class="reveal"><strong>0</strong><span>lune</span></li>
+          </ul>
         </div>
       </section>
 
-      <section class="chapter epilogue" data-index="6" id="ch-6">
+      <section class="chapter" data-index="6" id="ch-6">
+        <div class="chapter-inner left">
+          <p class="kicker reveal">06 — Vénus</p>
+          <h2 class="reveal">L'étoile du berger</h2>
+          <p class="lede reveal">
+            La plus brillante au crépuscule. Sous le voile, un enfer :
+            470 °C, une pression de 90 atmosphères, une pluie d'acide sulfurique.
+            La beauté, ici, est un masque.
+          </p>
+          <ul class="stats">
+            <li class="reveal"><strong>243</strong><span>jours pour un tour</span></li>
+            <li class="reveal"><strong>470°</strong><span>à la surface</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="7" id="ch-7">
+        <div class="chapter-inner right">
+          <p class="kicker reveal">07 — La Terre</p>
+          <h2 class="reveal">Le point bleu pâle</h2>
+          <p class="lede reveal">
+            Le seul monde connu où l'eau reste liquide, où l'oxygène se respire,
+            où quelque chose a ouvert les yeux et regardé le ciel.
+            Un miracle statistique. Notre unique maison.
+          </p>
+          <ul class="stats">
+            <li class="reveal"><strong>71%</strong><span>d'océans</span></li>
+            <li class="reveal"><strong>1</strong><span>lune fidèle</span></li>
+            <li class="reveal"><strong>8,3</strong><span>minutes-lumière du Soleil</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="8" id="ch-8">
+        <div class="chapter-inner left">
+          <p class="kicker reveal">08 — La Lune</p>
+          <h2 class="reveal">Séléné</h2>
+          <p class="lede reveal">
+            Née d'un choc titanesque. Elle tire nos marées, stabilise nos saisons,
+            et a donné aux humains leur premier autre monde. En 1969,
+            une empreinte s'est posée dans sa poussière.
+          </p>
+          <blockquote class="reveal">
+            « Un petit pas pour l'homme, un bond de géant pour l'humanité. »
+            <cite>Neil Armstrong — 21 juillet 1969</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="9" id="ch-9">
+        <div class="chapter-inner right">
+          <p class="kicker reveal">09 — Mars</p>
+          <h2 class="reveal">La planète rouge</h2>
+          <p class="lede reveal">
+            Des vallées plus vastes que le Grand Canyon, un volcan haut
+            comme trois Everest, des traces d'anciennes rivières.
+            Le rêve le plus proche. Peut-être la prochaine adresse.
+          </p>
+          <ul class="stats">
+            <li class="reveal"><strong>687</strong><span>jours d'année</span></li>
+            <li class="reveal"><strong>2</strong><span>lunes minuscules</span></li>
+            <li class="reveal"><strong>−63°</strong><span>en moyenne</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="10" id="ch-10">
+        <div class="chapter-inner left">
+          <p class="kicker reveal">10 — Jupiter</p>
+          <h2 class="reveal">Le souverain</h2>
+          <p class="lede reveal">
+            Plus massif que toutes les autres planètes réunies.
+            Une tempête — la Grande Tache rouge — tourne depuis au moins
+            trois siècles. Autour d'elle, tout un système de lunes :
+            un système solaire à elle seule.
+          </p>
+          <ul class="stats">
+            <li class="reveal"><strong>95</strong><span>lunes connues</span></li>
+            <li class="reveal"><strong>10h</strong><span>pour un jour</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="11" id="ch-11">
+        <div class="chapter-inner right">
+          <p class="kicker reveal">11 — Saturne</p>
+          <h2 class="reveal">L'anneau</h2>
+          <p class="lede reveal">
+            Des milliards de fragments de glace, alignés en un disque
+            plus fin qu'une feuille à l'échelle. Saturne n'est pas seulement
+            une planète — c'est une sculpture.
+          </p>
+          <ul class="stats">
+            <li class="reveal"><strong>282 000</strong><span>km d'anneaux</span></li>
+            <li class="reveal"><strong>146</strong><span>lunes</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="12" id="ch-12">
+        <div class="chapter-inner left">
+          <p class="kicker reveal">12 — Les confins</p>
+          <h2 class="reveal">Uranus &amp; Neptune</h2>
+          <p class="lede reveal">
+            Là où le Soleil n'est plus qu'une étoile très brillante.
+            Uranus roule sur le côté. Neptune, d'un bleu presque impossible,
+            pousse des vents à 2 000 km/h. Au-delà, le silence commence.
+          </p>
+          <ul class="stats">
+            <li class="reveal"><strong>84</strong><span>ans — Uranus</span></li>
+            <li class="reveal"><strong>165</strong><span>ans — Neptune</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="13" id="ch-13">
+        <div class="chapter-inner right">
+          <p class="kicker reveal">13 — Horizon</p>
+          <h2 class="reveal">Trou noir</h2>
+          <p class="lede reveal">
+            Une masse si dense que la lumière elle-même ne peut s'échapper.
+            L'espace se plie, le temps se dilate, et au bord — l'horizon
+            des événements — plus rien ne revient. Pas une absence.
+            Une gravité devenue absolue.
+          </p>
+          <blockquote class="reveal">
+            « L'immense, l'infini, l'éternel : trois mots qui remplissent l'âme. »
+            <cite>Victor Hugo</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="chapter epilogue" data-index="14" id="ch-14">
         <div class="chapter-inner center">
-          <p class="question reveal">
-            À votre avis, sommes-nous seuls dans l'Univers, ou existe-t-il d'autres formes de vie
-            dans l'espace ?
+          <p class="kicker reveal">14 — Épilogue</p>
+          <h2 class="display reveal">
+            Nous sommes<br /><em>poussière d'étoiles</em>
+          </h2>
+          <p class="lede reveal">
+            Le fer de votre sang, le calcium de vos os, l'oxygène de chaque souffle
+            ont été forgés au cœur d'étoiles mortes. Regarder le ciel,
+            ce n'est pas regarder ailleurs. C'est se souvenir.
           </p>
-          <div class="scroll-hint epilogue-hint reveal">
-            <span>Découvrir la conclusion</span>
-            <i></i>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter outro" data-index="7" id="ch-7">
-        <div class="chapter-inner center outro-inner">
-          <p class="kicker reveal">Remerciements</p>
-          <h2 class="outro-title reveal">Merci pour votre <em>attention</em></h2>
-          <div class="video-container reveal">
-            <div class="video-ambient-glow" aria-hidden="true"></div>
-            <div class="video-card">
-              <div class="video-topbar">
-                <div class="video-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <span class="video-title">COSMOS — Clôture</span>
-                <span class="video-format">Vidéo finale</span>
-              </div>
-              <div class="video-frame">
-                <video
-                  id="outro-video"
-                  src="/videos/space-video.mp4"
-                  playsinline
-                  loop
-                  controls
-                  preload="auto"
-                ></video>
-                <button id="video-unmute-btn" class="video-unmute-btn is-hidden" type="button" aria-label="Activer le son de la vidéo">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  </svg>
-                  <span>Activer le son</span>
-                </button>
-              </div>
-            </div>
-            <div class="video-credits">
-              <p class="credits-names">✦ Fatima Zahra Ait Dafour • Hajar Bouali • Bouchra Aoutof ✦</p>
-              <p class="credits-year-tag">2026 / 2027</p>
-            </div>
-          </div>
-          <button id="replay" class="replay reveal" type="button">
-            ↺ Recommencer la présentation
-          </button>
+          <p class="end-mark reveal">COSMOS — Fin du voyage</p>
+          <button id="replay" class="replay reveal" type="button">Recommencer l'odyssée</button>
         </div>
       </section>
     </main>

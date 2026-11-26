@@ -272,7 +272,7 @@ function asteroids() {
   })
   const inner = 48
   const outer = 56
-  for (let i = 0; i < 0; i++) {
+  for (let i = 0; i < (LOW ? 90 : 220); i++) {
     const mesh = new THREE.Mesh(geo, mat)
     const r = inner + Math.random() * (outer - inner)
     const a = Math.random() * Math.PI * 2
@@ -284,269 +284,6 @@ function asteroids() {
     group.add(mesh)
   }
   return group
-}
-
-function alienBeing(color, eyeColor, scale = 1) {
-  const g = new THREE.Group()
-  const glow = new THREE.MeshStandardMaterial({
-    color,
-    emissive: color,
-    emissiveIntensity: 0.55,
-    roughness: 0.35,
-    metalness: 0.1
-  })
-  const dark = new THREE.MeshStandardMaterial({ color: 0x0b0d12, roughness: 0.4, metalness: 0.2 })
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 24), glow)
-  head.scale.set(1.15, 1.25, 0.9)
-  head.position.y = 0.55
-  const eyeGeo = new THREE.SphereGeometry(0.09, 16, 16)
-  const eyeMat = new THREE.MeshBasicMaterial({ color: eyeColor })
-  const eyeL = new THREE.Mesh(eyeGeo, eyeMat)
-  const eyeR = eyeL.clone()
-  eyeL.scale.set(0.85, 1.35, 0.4)
-  eyeR.scale.set(0.85, 1.35, 0.4)
-  eyeL.position.set(-0.1, 0.58, 0.2)
-  eyeR.position.set(0.1, 0.58, 0.2)
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.38, 8, 16), glow)
-  body.position.y = 0.12
-  const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.32, 6, 10), glow)
-  const armR = armL.clone()
-  armL.position.set(-0.24, 0.18, 0)
-  armR.position.set(0.24, 0.18, 0)
-  armL.rotation.z = 0.5
-  armR.rotation.z = -0.5
-  const light = new THREE.PointLight(color, 1.4, 8)
-  light.position.y = 0.4
-  g.add(head, eyeL, eyeR, body, armL, armR, light)
-  g.scale.setScalar(scale)
-  g.userData.arms = [armL, armR]
-  g.userData.phase = Math.random() * 6
-  return g
-}
-
-function jellyAlien(color) {
-  const g = new THREE.Group()
-  const mat = new THREE.MeshStandardMaterial({
-    color,
-    emissive: color,
-    emissiveIntensity: 0.7,
-    transparent: true,
-    opacity: 0.72,
-    roughness: 0.2
-  })
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), mat)
-  dome.position.y = 0.2
-  g.add(dome)
-  for (let i = 0; i < 7; i++) {
-    const tent = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.7, 4, 8), mat)
-    const a = (i / 7) * Math.PI * 2
-    tent.position.set(Math.cos(a) * 0.16, -0.28, Math.sin(a) * 0.16)
-    tent.userData.baseRot = a
-    g.add(tent)
-  }
-  const light = new THREE.PointLight(color, 1.6, 10)
-  g.add(light)
-  g.userData.wobble = true
-  return g
-}
-
-function orbAlien(color) {
-  const g = new THREE.Group()
-  const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.32, 1),
-    new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.85, roughness: 0.25 })
-  )
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(0.55, 0.018, 10, 48),
-    new THREE.MeshBasicMaterial({ color: 0xfff4d2 })
-  )
-  ring.rotation.x = 0.7
-  const light = new THREE.PointLight(color, 2, 12)
-  g.add(core, ring, light)
-  g.userData.ring = ring
-  g.userData.core = core
-  return g
-}
-
-function creaturesField() {
-  const root = new THREE.Group()
-  root.position.set(12, 8, 36)
-  const c = jellyAlien(0x66f0ff)
-  c.position.set(0.2, 1.4, -1.2)
-  c.scale.setScalar(1.4)
-  const d = orbAlien(0xff8ad4)
-  d.position.set(-1.8, 0.2, 1.4)
-  d.scale.setScalar(1.2)
-  const e = jellyAlien(0xa78bff)
-  e.position.set(2.4, -0.4, 0.8)
-  e.scale.setScalar(1.05)
-  const f = orbAlien(0x7cf0c4)
-  f.position.set(0.6, -1.1, 2.2)
-  f.scale.setScalar(0.75)
-  root.add(c, d, e, f)
-  root.userData.beings = [c, d, e, f]
-  root.visible = false
-  return root
-}
-
-function rocket() {
-  const g = new THREE.Group()
-  const white = new THREE.MeshStandardMaterial({ color: 0xf2eee6, metalness: 0.35, roughness: 0.35 })
-  const red = new THREE.MeshStandardMaterial({ color: 0xc23b2a, metalness: 0.2, roughness: 0.4 })
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 1.35, 16), white)
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.38, 16), red)
-  nose.position.y = 0.86
-  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.28, 0.22), red)
-  const f1 = fin.clone()
-  const f2 = fin.clone()
-  const f3 = fin.clone()
-  f1.position.set(0.2, -0.52, 0)
-  f2.position.set(-0.2, -0.52, 0)
-  f3.position.set(0, -0.52, 0.2)
-  const flame = new THREE.Mesh(
-    new THREE.ConeGeometry(0.12, 0.42, 12),
-    new THREE.MeshBasicMaterial({ color: 0xffb15a, transparent: true, opacity: 0.85 })
-  )
-  flame.position.y = -0.88
-  flame.rotation.x = Math.PI
-  g.add(body, nose, f1, f2, f3, flame)
-  g.userData.flame = flame
-  g.rotation.z = 0.35
-  g.rotation.x = 0.2
-  g.scale.setScalar(1.8)
-  return g
-}
-
-function astronaut() {
-  const g = new THREE.Group()
-  const suit = new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.55, metalness: 0.15 })
-  const visor = new THREE.MeshStandardMaterial({ color: 0x6ec8ff, metalness: 0.8, roughness: 0.1, emissive: 0x123050, emissiveIntensity: 0.4 })
-  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 20), suit)
-  helmet.position.y = 0.32
-  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), visor)
-  glass.position.set(0, 0.32, 0.05)
-  glass.scale.set(0.85, 0.75, 0.55)
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.18, 6, 12), suit)
-  torso.position.y = 0.08
-  const pack = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.08), new THREE.MeshStandardMaterial({ color: 0xc9c3b8 }))
-  pack.position.set(0, 0.1, -0.12)
-  g.add(helmet, glass, torso, pack)
-  g.scale.setScalar(2.2)
-  return g
-}
-
-function solarTexture() {
-  const c = document.createElement('canvas')
-  c.width = 256
-  c.height = 128
-  const ctx = c.getContext('2d')
-  ctx.fillStyle = '#071833'
-  ctx.fillRect(0, 0, 256, 128)
-  for (let y = 2; y < 128; y += 8) {
-    for (let x = 2; x < 256; x += 10) {
-      ctx.fillStyle = (x + y) % 20 === 2 ? '#1a4ea3' : '#12408c'
-      ctx.fillRect(x, y, 8, 6)
-    }
-  }
-  const tex = new THREE.CanvasTexture(c)
-  tex.colorSpace = THREE.SRGBColorSpace
-  tex.anisotropy = 4
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
-  return tex
-}
-
-function spaceStation() {
-  const g = new THREE.Group()
-  const metal = new THREE.MeshStandardMaterial({ color: 0xe6e2da, metalness: 0.72, roughness: 0.28 })
-  const dark = new THREE.MeshStandardMaterial({ color: 0x5c5a56, metalness: 0.55, roughness: 0.4 })
-  const white = new THREE.MeshStandardMaterial({ color: 0xf3efe6, metalness: 0.28, roughness: 0.48 })
-  const gold = new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.82, roughness: 0.22 })
-  const solarMap = solarTexture()
-  const solar = new THREE.MeshStandardMaterial({
-    map: solarMap,
-    color: 0x8eb6ff,
-    emissive: 0x12305c,
-    emissiveIntensity: 0.7,
-    metalness: 0.55,
-    roughness: 0.22,
-    side: THREE.DoubleSide
-  })
-
-  const truss = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.1, 0.14), metal)
-  g.add(truss)
-  for (let i = -5; i <= 5; i++) {
-    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.2, 0.2), dark)
-    rib.position.x = i * 0.85
-    g.add(rib)
-  }
-
-  const makeArray = (x, zSign) => {
-    const wing = new THREE.Group()
-    const boom = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 2.05), metal)
-    boom.position.z = zSign * 1.05
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.03, 0.88), solar)
-    panel.position.z = zSign * 1.72
-    const map = solarMap.clone()
-    map.repeat.set(3, 1)
-    panel.material = solar.clone()
-    panel.material.map = map
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.02, 0.94), dark)
-    frame.position.set(0, -0.02, zSign * 1.72)
-    wing.add(boom, frame, panel)
-    wing.position.x = x
-    return wing
-  }
-  ;[-3.55, -2.35, 2.35, 3.55].forEach((x) => {
-    g.add(makeArray(x, 1), makeArray(x, -1))
-  })
-
-  const radMat = new THREE.MeshStandardMaterial({ color: 0xeeeae2, metalness: 0.4, roughness: 0.32 })
-  ;[-0.85, 0.85].forEach((x) => {
-    const rad = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.025, 0.62), radMat)
-    rad.position.set(x, 0.28, 0)
-    rad.rotation.x = 0.18
-    g.add(rad)
-  })
-
-  const tube = (len, r, pos, axis = 'x', mat = white) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 16), mat)
-    if (axis === 'x') m.rotation.z = Math.PI / 2
-    if (axis === 'z') m.rotation.x = Math.PI / 2
-    m.position.copy(pos)
-    g.add(m)
-    return m
-  }
-  tube(1.45, 0.24, new THREE.Vector3(0, 0, 0), 'z')
-  tube(0.78, 0.21, new THREE.Vector3(0, 0, 0.95), 'z')
-  tube(0.92, 0.21, new THREE.Vector3(0, 0, -0.95), 'z')
-  tube(0.72, 0.18, new THREE.Vector3(0, 0, -1.62), 'z')
-  tube(0.7, 0.16, new THREE.Vector3(0.58, 0, 0.72), 'x')
-  tube(0.7, 0.16, new THREE.Vector3(-0.62, 0, 0.72), 'x')
-
-  const hub = new THREE.Mesh(new THREE.SphereGeometry(0.28, 18, 18), metal)
-  g.add(hub)
-  const cupola = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.7), gold)
-  cupola.position.set(0, -0.32, 0.55)
-  g.add(cupola)
-  const port = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.22, 12), dark)
-  port.rotation.x = Math.PI / 2
-  port.position.set(0, 0, 1.42)
-  g.add(port)
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 1.25), white)
-  arm.position.set(0.38, 0.26, 0.12)
-  arm.rotation.y = 0.42
-  g.add(arm)
-
-  const fill = new THREE.PointLight(0xd7ecff, 16, 28)
-  fill.position.set(3.2, 3.6, 5.5)
-  const rim = new THREE.PointLight(0xffd4a8, 8, 20)
-  rim.position.set(-4.2, -1.4, -2.4)
-  g.add(fill, rim)
-
-  g.scale.setScalar(1.35)
-  g.position.set(22, 3.2, 18)
-  g.rotation.y = 0.55
-  return g
 }
 
 function craft() {
@@ -592,19 +329,23 @@ function moon() {
 export function createWorld(scene) {
   const objects = {}
 
-  const starsFar = starfield(LOW ? 400 : 900, 220, 0.9, 0xf4efe4)
-  const starsNear = starfield(LOW ? 180 : 400, 80, 0.4, 0xc9ddff)
-  scene.add(starsFar, starsNear)
+  const starsFar = starfield(LOW ? 2800 : 6500, 260, 1.15, 0xf4efe4)
+  const starsNear = starfield(LOW ? 900 : 2200, 90, 0.55, 0xc9ddff)
+  const clouds = nebula(LOW ? 180 : 420)
+  scene.add(starsFar, starsNear, clouds)
   objects.starsFar = starsFar
   objects.starsNear = starsNear
-  objects.nebula = null
+  objects.nebula = clouds
 
-  objects.bang = { visible: false, geometry: { attributes: { position: { array: [], count: 0 } } }, userData: { base: [] }, material: { opacity: 0, size: 0 } }
+  const bang = bangCloud()
+  scene.add(bang)
+  objects.bang = bang
 
-  const milky = new THREE.Group()
-  milky.userData.points = null
-  milky.userData.core = null
-  milky.visible = false
+  const milky = galaxy()
+  milky.scale.setScalar(0.001)
+  if (milky.userData.points) milky.userData.points.material.opacity = 0
+  if (milky.userData.core) milky.userData.core.material.opacity = 0
+  scene.add(milky)
   objects.galaxy = milky
 
   const sunMat = new THREE.ShaderMaterial({
@@ -788,25 +529,6 @@ export function createWorld(scene) {
   scene.add(probe)
   objects.probe = probe
 
-  const creatures = creaturesField()
-  scene.add(creatures)
-  objects.creatures = creatures
-
-  const station = spaceStation()
-  station.visible = false
-  scene.add(station)
-  objects.station = station
-
-  const ship = rocket()
-  ship.visible = false
-  scene.add(ship)
-  objects.rocket = ship
-
-  const astro = astronaut()
-  astro.visible = false
-  scene.add(astro)
-  objects.astronaut = astro
-
   objects.sunGlow = new THREE.PointLight(0xffaa55, 0, 40)
   objects.sun.add(objects.sunGlow)
 
@@ -818,16 +540,16 @@ export function updateWorld(objects, time, camera, progress) {
   if (objects.disk.visible || objects.hole.visible) {
     objects.disk.material.uniforms.uTime.value = time
   }
-  if (objects.starsFar) objects.starsFar.rotation.y = time * 0.002
-  if (objects.starsNear) objects.starsNear.rotation.y = time * -0.004
+  objects.starsFar.rotation.y = time * 0.002
+  objects.starsNear.rotation.y = time * -0.004
   if (objects.nebula) objects.nebula.rotation.y = time * 0.008
-  if (objects.galaxy && objects.galaxy.rotation) objects.galaxy.rotation.y = time * 0.03
+  objects.galaxy.rotation.y = time * 0.03
 
   const sunPos = objects.sun.position
   Object.values(objects.planets).forEach((p) => {
     const cfg = p.userData.cfg
     p.userData.angle += cfg.speed * 0.0032
-    if (progress > 0.12 && progress < 0.95) {
+    if (progress > 0.22 && progress < 0.88) {
       p.position.x = Math.cos(p.userData.angle) * cfg.orbit
       p.position.z = Math.sin(p.userData.angle) * cfg.orbit
     }
@@ -871,31 +593,5 @@ export function updateWorld(objects, time, camera, progress) {
   if (objects.hole.visible) {
     objects.photon.rotation.z = time * 0.35
     objects.disk.rotation.z = time * 0.12
-  }
-
-  if (objects.creatures.visible) {
-    objects.creatures.rotation.y = Math.sin(time * 0.12) * 0.08
-    objects.creatures.userData.beings.forEach((being, i) => {
-      const ph = time * 0.7 + i * 1.1
-      being.position.y += Math.sin(ph) * 0.003
-      being.rotation.y += 0.004
-      if (being.userData.arms) {
-        being.userData.arms[0].rotation.z = 0.45 + Math.sin(ph) * 0.18
-        being.userData.arms[1].rotation.z = -0.45 - Math.sin(ph + 0.4) * 0.18
-      }
-      if (being.userData.ring) being.userData.ring.rotation.z = time * 0.6
-      if (being.userData.core) being.userData.core.rotation.y += 0.01
-      being.children.forEach((child) => {
-        if (child.userData.baseRot !== undefined) {
-          child.rotation.x = Math.sin(time * 1.6 + child.userData.baseRot) * 0.35
-        }
-      })
-    })
-  }
-
-  if (objects.station.visible) {
-    objects.station.position.set(22, 3.2 + Math.sin(time * 0.32) * 0.12, 18)
-    objects.station.rotation.y = 0.55 + time * 0.045
-    objects.station.rotation.z = Math.sin(time * 0.18) * 0.05
   }
 }
