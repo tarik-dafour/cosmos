@@ -171,7 +171,7 @@ function nebula(count = 380) {
   )
 }
 
-function galaxy(count = LOW ? 7000 : 14000) {
+function galaxy(count = LOW ? 2200 : 3800) {
   const geo = new THREE.BufferGeometry()
   const pos = new Float32Array(count * 3)
   const col = new Float32Array(count * 3)
@@ -230,7 +230,7 @@ function galaxy(count = LOW ? 7000 : 14000) {
   return wrap
 }
 
-function bangCloud(count = 6000) {
+function bangCloud(count = 1800) {
   const geo = new THREE.BufferGeometry()
   const pos = new Float32Array(count * 3)
   const seed = new Float32Array(count)
@@ -272,7 +272,7 @@ function asteroids() {
   })
   const inner = 48
   const outer = 56
-  for (let i = 0; i < (LOW ? 90 : 220); i++) {
+  for (let i = 0; i < (LOW ? 40 : 80); i++) {
     const mesh = new THREE.Mesh(geo, mat)
     const r = inner + Math.random() * (outer - inner)
     const a = Math.random() * Math.PI * 2
@@ -329,13 +329,9 @@ function moon() {
 export function createWorld(scene) {
   const objects = {}
 
-  const starsFar = starfield(LOW ? 2800 : 6500, 260, 1.15, 0xf4efe4)
-  const starsNear = starfield(LOW ? 900 : 2200, 90, 0.55, 0xc9ddff)
-  const clouds = nebula(LOW ? 180 : 420)
-  scene.add(starsFar, starsNear, clouds)
-  objects.starsFar = starsFar
-  objects.starsNear = starsNear
-  objects.nebula = clouds
+  objects.starsFar = null
+  objects.starsNear = null
+  objects.nebula = null
 
   const bang = bangCloud()
   scene.add(bang)
@@ -540,10 +536,7 @@ export function updateWorld(objects, time, camera, progress) {
   if (objects.disk.visible || objects.hole.visible) {
     objects.disk.material.uniforms.uTime.value = time
   }
-  objects.starsFar.rotation.y = time * 0.002
-  objects.starsNear.rotation.y = time * -0.004
-  if (objects.nebula) objects.nebula.rotation.y = time * 0.008
-  objects.galaxy.rotation.y = time * 0.03
+  if (objects.galaxy) objects.galaxy.rotation.y = time * 0.03
 
   const sunPos = objects.sun.position
   Object.values(objects.planets).forEach((p) => {

@@ -20,6 +20,63 @@ export function createUI() {
   let current = -1
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
 
+  const filmOf = (index = current) => {
+    const el = chapters[index]
+    if (!el?.classList.contains('film')) return { video: null, button: null }
+    return {
+      video: el.querySelector('video'),
+      button: el.querySelector('.film-play')
+    }
+  }
+
+  const stopAllFilms = () => {
+    chapters.forEach((el) => {
+      if (!el.classList.contains('film')) return
+      const video = el.querySelector('video')
+      const button = el.querySelector('.film-play')
+      if (video && !video.paused) video.pause()
+      button?.classList.remove('is-on')
+    })
+  }
+
+  const playFilm = async (index = current) => {
+    const { video, button } = filmOf(index)
+    if (!video) return
+    video.volume = 1
+    button?.classList.remove('is-on')
+    const start = async (withSound) => {
+      video.muted = !withSound
+      await video.play()
+    }
+    try {
+      await start(true)
+    } catch {
+      try {
+        await start(false)
+      } catch {
+        button?.classList.add('is-on')
+      }
+    }
+  }
+
+  const unlockFilmSound = () => {
+    const { video, button } = filmOf(current)
+    if (!video) return
+    video.muted = false
+    video.volume = 1
+    if (video.paused) playFilm(current)
+    button?.classList.remove('is-on')
+  }
+
+  window.addEventListener('pointerdown', unlockFilmSound, { capture: true })
+  window.addEventListener('keydown', unlockFilmSound, { capture: true })
+
+  chapters.forEach((el, i) => {
+    if (!el.classList.contains('film')) return
+    el.querySelector('video')?.addEventListener('click', () => playFilm(i))
+    el.querySelector('.film-play')?.addEventListener('click', () => playFilm(i))
+  })
+
   const setLoader = (value) => {
     const v = Math.max(0, Math.min(1, value))
     fill.style.width = `${v * 100}%`
@@ -37,12 +94,21 @@ export function createUI() {
     current = index
     chapters.forEach((el, i) => el.classList.toggle('is-on', i === index))
     railDots.forEach((el, i) => el.classList.toggle('is-active', i === index))
+    document.body.classList.toggle('is-cover', index === 0)
+    const onFilm = chapters[index]?.classList.contains('film')
+    document.body.classList.toggle('is-film', Boolean(onFilm))
+    stopAllFilms()
+    if (onFilm) {
+      const { video } = filmOf(index)
+      if (video) video.currentTime = 0
+      playFilm(index)
+    }
     const data = CHAPTERS[index]
     if (data) {
       hudChapter.textContent = data.label
       captionName.textContent = data.caption[0]
       captionMeta.textContent = data.caption[1]
-      caption.classList.add('is-on')
+      caption.classList.toggle('is-on', index !== 0 && !onFilm)
     }
     onChange?.(index)
   }
@@ -88,6 +154,7 @@ export function createUI() {
     bindCursor,
     railDots,
     soundBtn,
-    chapters
+    chapters,
+    playFilm
   }
 }

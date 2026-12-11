@@ -44,13 +44,22 @@ body.is-touch #cursor {
   display: none;
 }
 
+#space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #05060c url("/stars.jpg") center / cover no-repeat;
+}
+
 #webgl {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: 1;
   pointer-events: auto;
+  opacity: 1;
+  transition: opacity 1s ease;
 }
 
 #grain,
@@ -60,6 +69,7 @@ body.is-touch #cursor {
   inset: 0;
   pointer-events: none;
   z-index: 4;
+  transition: opacity 1s ease;
 }
 
 #grain {
@@ -70,6 +80,53 @@ body.is-touch #cursor {
 
 #vignette {
   background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+body.is-cover #webgl,
+body.is-cover #space-bg,
+body.is-cover #grain,
+body.is-cover #vignette {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.is-cover #hud {
+  mix-blend-mode: normal;
+  color: #2c281f;
+}
+
+body.is-cover .hud-orb {
+  background: #2c281f;
+  box-shadow: none;
+}
+
+body.is-cover #sound-btn {
+  border-color: rgba(44, 40, 31, 0.28);
+  color: #2c281f;
+}
+
+body.is-cover .rail-dot {
+  background: rgba(44, 40, 31, 0.28);
+}
+
+body.is-cover .rail-dot.is-active {
+  background: #2c281f;
+  box-shadow: none;
+}
+
+body.is-cover #progress-fill {
+  background: #2c281f;
+}
+
+body.is-film #webgl,
+body.is-film #space-bg,
+body.is-film #grain,
+body.is-film #vignette,
+body.is-film #hud-chapter,
+body.is-film #caption,
+body.is-film #progress {
+  opacity: 0;
+  pointer-events: none;
 }
 
 #flash {
@@ -321,6 +378,182 @@ body.is-ready #rail {
 
 .chapter.epilogue {
   min-height: 120vh;
+}
+
+.chapter.system-hold {
+  min-height: 145vh;
+}
+
+.chapter.film {
+  min-height: 100vh;
+  padding: 0;
+  align-items: stretch;
+  background: transparent;
+}
+
+.film-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: #000;
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+
+.chapter.film.is-on .film-frame {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 1s ease, visibility 0s linear 0s;
+}
+
+.film-frame video {
+  display: block;
+  height: min(86vh, 56.25vw);
+  width: auto;
+  max-width: 94vw;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+}
+
+.film-play {
+  position: absolute;
+  left: 50%;
+  bottom: 8vh;
+  transform: translateX(-50%);
+  z-index: 7;
+  display: none;
+  border: 1px solid rgba(244, 209, 155, 0.45);
+  background: rgba(5, 6, 12, 0.72);
+  color: #f4d19b;
+  font-family: Outfit, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.film-play.is-on {
+  display: block;
+}
+
+.film-replay {
+  position: absolute;
+  left: 50%;
+  bottom: 5vh;
+  transform: translateX(-50%);
+  z-index: 7;
+  pointer-events: auto;
+  margin: 0;
+}
+
+.chapter.question .chapter-inner {
+  width: min(920px, 92vw);
+}
+
+.question-title {
+  font-size: clamp(26px, 3.8vw, 48px);
+  line-height: 1.28;
+  font-style: italic;
+  font-weight: 400;
+  margin: 0;
+}
+
+.chapter.cover {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  background: #efe9dc;
+  z-index: 3;
+  overflow: visible;
+}
+
+.cover-stage {
+  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
+  background: #efe9dc;
+  overflow: hidden;
+}
+
+.cover-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  margin: 0;
+}
+
+.chapter.cover .cover-copy {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8vh 5vw 12vh;
+  text-shadow: none;
+  color: #2c281f;
+  background: #efe9dc;
+}
+
+.cover-title {
+  font-size: clamp(36px, 5.2vw, 68px);
+  margin: 0 0 22px;
+  color: #2c281f;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.cover-names {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.55em 1.2em;
+  width: auto;
+  max-width: 36rem;
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.8vw, 22px);
+  line-height: 1.2;
+  color: #2c281f;
+}
+
+.cover-names li {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cover-names li:nth-child(2) {
+  font-weight: 500;
+}
+
+.cover-year {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.2vw, 26px);
+  letter-spacing: 0.18em;
+  color: #2c281f;
+  margin: 0;
 }
 
 .chapter-inner {
@@ -602,6 +835,17 @@ blockquote cite {
 
   .chapter {
     padding: 18vh 22px;
+  }
+
+  .chapter.cover {
+    padding: 0;
+    height: auto;
+  }
+
+  .cover-names {
+    font-size: 14px;
+    gap: 0.4em 0.9em;
+    max-width: 90vw;
   }
 
   .chapter-inner.left,

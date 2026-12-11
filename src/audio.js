@@ -58,6 +58,12 @@ export function createAudio() {
       master.gain.linearRampToValueAtTime(enabled ? 0.18 : 0, ctx.currentTime + 0.6)
       return enabled
     },
+    duck(on) {
+      if (!ctx || !master) return
+      master.gain.cancelScheduledValues(ctx.currentTime)
+      const target = on ? 0 : enabled ? 0.18 : 0
+      master.gain.linearRampToValueAtTime(target, ctx.currentTime + 0.25)
+    },
     pulse() {
       if (!enabled || !ctx) return
       const osc = ctx.createOscillator()

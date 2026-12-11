@@ -17,7 +17,7 @@
     />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
+  <body class="is-cover">
     <div id="loader">
       <div class="loader-mark">
         <div class="loader-orbit">
@@ -32,6 +32,7 @@
       </div>
     </div>
 
+    <div id="space-bg"></div>
     <canvas id="webgl"></canvas>
     <div id="grain"></div>
     <div id="vignette"></div>
@@ -64,36 +65,39 @@
       <button class="rail-dot" data-target="1" aria-label="Le Big Bang"></button>
       <button class="rail-dot" data-target="2" aria-label="La Voie lactée"></button>
       <button class="rail-dot" data-target="3" aria-label="Le Soleil"></button>
-      <button class="rail-dot" data-target="4" aria-label="Le système solaire"></button>
-      <button class="rail-dot" data-target="5" aria-label="Mercure"></button>
-      <button class="rail-dot" data-target="6" aria-label="Vénus"></button>
-      <button class="rail-dot" data-target="7" aria-label="La Terre"></button>
-      <button class="rail-dot" data-target="8" aria-label="La Lune"></button>
-      <button class="rail-dot" data-target="9" aria-label="Mars"></button>
-      <button class="rail-dot" data-target="10" aria-label="Jupiter"></button>
-      <button class="rail-dot" data-target="11" aria-label="Saturne"></button>
-      <button class="rail-dot" data-target="12" aria-label="Les confins"></button>
-      <button class="rail-dot" data-target="13" aria-label="Trou noir"></button>
-      <button class="rail-dot" data-target="14" aria-label="Épilogue"></button>
+      <button class="rail-dot" data-target="4" aria-label="Le voyage"></button>
+      <button class="rail-dot" data-target="5" aria-label="Le système solaire"></button>
+      <button class="rail-dot" data-target="6" aria-label="Mercure"></button>
+      <button class="rail-dot" data-target="7" aria-label="Vénus"></button>
+      <button class="rail-dot" data-target="8" aria-label="La Terre"></button>
+      <button class="rail-dot" data-target="9" aria-label="La Lune"></button>
+      <button class="rail-dot" data-target="10" aria-label="Mars"></button>
+      <button class="rail-dot" data-target="11" aria-label="Jupiter"></button>
+      <button class="rail-dot" data-target="12" aria-label="Saturne"></button>
+      <button class="rail-dot" data-target="13" aria-label="Les confins"></button>
+      <button class="rail-dot" data-target="14" aria-label="Trou noir"></button>
+      <button class="rail-dot" data-target="15" aria-label="Le voyage"></button>
+      <button class="rail-dot" data-target="16" aria-label="La question"></button>
+      <button class="rail-dot" data-target="17" aria-label="Le voyage"></button>
+      <button class="rail-dot" data-target="18" aria-label="Le voyage"></button>
+      <button class="rail-dot" data-target="19" aria-label="Fin"></button>
     </nav>
 
     <div id="progress"><div id="progress-fill"></div></div>
 
     <main id="scroll-root">
-      <section class="chapter" data-index="0" id="ch-0">
-        <div class="chapter-inner center">
-          <p class="kicker reveal">00 — Prologue</p>
-          <h1 class="display reveal">
-            Avant le<br /><em>temps</em>
-          </h1>
-          <p class="lede reveal">
-            Un voyage silencieux à travers 13,8 milliards d'années.<br />
-            Laissez le ciel se raconter.
-          </p>
-          <div class="scroll-hint reveal">
-            <span>Défiler pour partir</span>
-            <i></i>
-          </div>
+      <section class="chapter cover" data-index="0" id="ch-0">
+        <div class="cover-stage">
+          <img class="cover-art" src="/cover.jpg" alt="Bonjour à tous" />
+        </div>
+        <div class="chapter-inner center cover-copy">
+          <h1 class="display cover-title reveal">Avant le temps</h1>
+          <ul class="cover-names reveal">
+            <li>Hajar Bouali</li>
+            <li>Fatima Zahra Ait Dafour</li>
+            <li>Bouchra Aoutof</li>
+          </ul>
+          <p class="cover-year reveal">2026/2027</p>
         </div>
       </section>
 
@@ -102,9 +106,8 @@
           <p class="kicker reveal">01 — Origine</p>
           <h2 class="reveal">Le Big Bang</h2>
           <p class="lede reveal">
-            Tout l'univers tenait dans un point. Puis l'espace, le temps et la lumière
-            ont surgi d'un seul souffle. Ce n'est pas une explosion <em>dans</em> le vide —
-            c'est le vide qui s'est allumé.
+            Le Big Bang est l'origine de l'Univers. Il y a 13,8 milliards d'années,
+            l'Univers a commencé à s'étendre.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>13,8</strong><span>milliards d'années</span></li>
@@ -119,14 +122,9 @@
           <p class="kicker reveal">02 — Architecture</p>
           <h2 class="reveal">La Voie lactée</h2>
           <p class="lede reveal">
-            Quatre cents milliards d'étoiles, un bras spiral, un halo de matière noire.
-            Notre galaxie tourne comme un disque de lumière — et nous habitons
-            l'un de ses faubourgs.
+            La Voie lactée est une galaxie qui contient des milliards d'étoiles,
+            dont le Soleil.
           </p>
-          <blockquote class="reveal">
-            « Le cosmos est en nous. Nous sommes faits de poussière d'étoiles. »
-            <cite>Carl Sagan</cite>
-          </blockquote>
         </div>
       </section>
 
@@ -135,9 +133,8 @@
           <p class="kicker reveal">03 — L'étoile</p>
           <h2 class="reveal">Le Soleil</h2>
           <p class="lede reveal">
-            Une sphère de plasma en fusion. Chaque seconde, 600 millions de tonnes
-            d'hydrogène deviennent lumière. Sans elle, pas de matin, pas de chlorophylle,
-            pas de nous.
+            Le Soleil est une étoile au centre du système solaire. Il donne de la lumière
+            et de la chaleur aux planètes.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>1,4</strong><span>million de km</span></li>
@@ -147,26 +144,37 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="4" id="ch-4">
-        <div class="chapter-inner center">
-          <p class="kicker reveal">04 — Le ballet</p>
-          <h2 class="reveal">Le système solaire</h2>
-          <p class="lede reveal">
-            Huit mondes, des milliards de roches, une horloge gravitationnelle
-            qui n'a jamais manqué une mesure depuis plus de quatre milliards d'années.
-          </p>
-          <p class="hint reveal">Chaque planète est un personnage. Approchez.</p>
+      <section class="chapter film" data-index="4" id="ch-4">
+        <div class="film-frame">
+          <video
+            id="film-vid"
+            src="/vid1.mp4"
+            playsinline
+            preload="auto"
+            aria-label="Le système solaire"
+          ></video>
+          <button class="film-play" type="button">Lancer avec le son</button>
         </div>
       </section>
 
-      <section class="chapter" data-index="5" id="ch-5">
+      <section class="chapter system-hold" data-index="5" id="ch-5">
+        <div class="chapter-inner center">
+          <p class="kicker reveal">05 — Le ballet</p>
+          <h2 class="reveal">Le système solaire</h2>
+          <p class="lede reveal">
+            Qu'est-ce qui caractérise le système solaire ?
+            Le système solaire contient le Soleil et huit planètes qui tournent autour de lui.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" data-index="6" id="ch-6">
         <div class="chapter-inner right">
-          <p class="kicker reveal">05 — Mercure</p>
+          <p class="kicker reveal">06 — Mercure</p>
           <h2 class="reveal">Le messager</h2>
           <p class="lede reveal">
-            Le plus proche du feu. Un jour dure 176 jours terrestres.
-            Le jour brûle à 430 °C, la nuit plonge à −180 °C. Aucune atmosphère
-            pour adoucir le contraste.
+            Mercure est la planète la plus proche du Soleil. Il fait 430°C le jour
+            et −180°C la nuit.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>88</strong><span>jours d'orbite</span></li>
@@ -175,14 +183,14 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="6" id="ch-6">
+      <section class="chapter" data-index="7" id="ch-7">
         <div class="chapter-inner left">
-          <p class="kicker reveal">06 — Vénus</p>
+          <p class="kicker reveal">07 — Vénus</p>
           <h2 class="reveal">L'étoile du berger</h2>
           <p class="lede reveal">
-            La plus brillante au crépuscule. Sous le voile, un enfer :
-            470 °C, une pression de 90 atmosphères, une pluie d'acide sulfurique.
-            La beauté, ici, est un masque.
+            Vénus est la planète la plus brillante dans le ciel au crépuscule.
+            Sa température atteint 470°C et la pression atmosphérique est très élevée.
+            Elle met 243 jours pour faire un tour sur elle-même.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>243</strong><span>jours pour un tour</span></li>
@@ -191,14 +199,13 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="7" id="ch-7">
+      <section class="chapter" data-index="8" id="ch-8">
         <div class="chapter-inner right">
-          <p class="kicker reveal">07 — La Terre</p>
+          <p class="kicker reveal">08 — La Terre</p>
           <h2 class="reveal">Le point bleu pâle</h2>
           <p class="lede reveal">
-            Le seul monde connu où l'eau reste liquide, où l'oxygène se respire,
-            où quelque chose a ouvert les yeux et regardé le ciel.
-            Un miracle statistique. Notre unique maison.
+            La Terre est appelée « le point bleu pâle ». C'est notre planète.
+            Elle contient de l'eau et permet la vie.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>71%</strong><span>d'océans</span></li>
@@ -208,30 +215,24 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="8" id="ch-8">
+      <section class="chapter" data-index="9" id="ch-9">
         <div class="chapter-inner left">
-          <p class="kicker reveal">08 — La Lune</p>
+          <p class="kicker reveal">09 — La Lune</p>
           <h2 class="reveal">Séléné</h2>
           <p class="lede reveal">
-            Née d'un choc titanesque. Elle tire nos marées, stabilise nos saisons,
-            et a donné aux humains leur premier autre monde. En 1969,
-            une empreinte s'est posée dans sa poussière.
+            Séléné est la Lune. C'est le satellite naturel de la Terre.
+            Elle brille grâce à la lumière du Soleil.
           </p>
-          <blockquote class="reveal">
-            « Un petit pas pour l'homme, un bond de géant pour l'humanité. »
-            <cite>Neil Armstrong — 21 juillet 1969</cite>
-          </blockquote>
         </div>
       </section>
 
-      <section class="chapter" data-index="9" id="ch-9">
+      <section class="chapter" data-index="10" id="ch-10">
         <div class="chapter-inner right">
-          <p class="kicker reveal">09 — Mars</p>
+          <p class="kicker reveal">10 — Mars</p>
           <h2 class="reveal">La planète rouge</h2>
           <p class="lede reveal">
-            Des vallées plus vastes que le Grand Canyon, un volcan haut
-            comme trois Everest, des traces d'anciennes rivières.
-            Le rêve le plus proche. Peut-être la prochaine adresse.
+            Mars est une planète rocheuse. Elle possède deux petites lunes
+            et peut être très froide.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>687</strong><span>jours d'année</span></li>
@@ -241,15 +242,13 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="10" id="ch-10">
+      <section class="chapter" data-index="11" id="ch-11">
         <div class="chapter-inner left">
-          <p class="kicker reveal">10 — Jupiter</p>
+          <p class="kicker reveal">11 — Jupiter</p>
           <h2 class="reveal">Le souverain</h2>
           <p class="lede reveal">
-            Plus massif que toutes les autres planètes réunies.
-            Une tempête — la Grande Tache rouge — tourne depuis au moins
-            trois siècles. Autour d'elle, tout un système de lunes :
-            un système solaire à elle seule.
+            Jupiter est la plus grande planète du système solaire.
+            C'est une planète gazeuse avec une grande tache rouge.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>95</strong><span>lunes connues</span></li>
@@ -258,14 +257,13 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="11" id="ch-11">
+      <section class="chapter" data-index="12" id="ch-12">
         <div class="chapter-inner right">
-          <p class="kicker reveal">11 — Saturne</p>
+          <p class="kicker reveal">12 — Saturne</p>
           <h2 class="reveal">L'anneau</h2>
           <p class="lede reveal">
-            Des milliards de fragments de glace, alignés en un disque
-            plus fin qu'une feuille à l'échelle. Saturne n'est pas seulement
-            une planète — c'est une sculpture.
+            Saturne est une grande planète gazeuse. Elle est connue pour ses
+            magnifiques anneaux composés de glace et de roches.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>282 000</strong><span>km d'anneaux</span></li>
@@ -274,14 +272,14 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="12" id="ch-12">
+      <section class="chapter" data-index="13" id="ch-13">
         <div class="chapter-inner left">
-          <p class="kicker reveal">12 — Les confins</p>
+          <p class="kicker reveal">13 — Les confins</p>
           <h2 class="reveal">Uranus &amp; Neptune</h2>
           <p class="lede reveal">
-            Là où le Soleil n'est plus qu'une étoile très brillante.
-            Uranus roule sur le côté. Neptune, d'un bleu presque impossible,
-            pousse des vents à 2 000 km/h. Au-delà, le silence commence.
+            Uranus et Neptune sont des planètes gazeuses, bleues et très froides.
+            Uranus possède des anneaux, et Neptune est la planète la plus éloignée
+            du Soleil.
           </p>
           <ul class="stats">
             <li class="reveal"><strong>84</strong><span>ans — Uranus</span></li>
@@ -290,36 +288,76 @@
         </div>
       </section>
 
-      <section class="chapter" data-index="13" id="ch-13">
+      <section class="chapter" data-index="14" id="ch-14">
         <div class="chapter-inner right">
-          <p class="kicker reveal">13 — Horizon</p>
+          <p class="kicker reveal">14 — Horizon</p>
           <h2 class="reveal">Trou noir</h2>
           <p class="lede reveal">
-            Une masse si dense que la lumière elle-même ne peut s'échapper.
-            L'espace se plie, le temps se dilate, et au bord — l'horizon
-            des événements — plus rien ne revient. Pas une absence.
-            Une gravité devenue absolue.
+            Un trou noir est un objet dans l'espace qui attire tout, même la lumière.
+            Il est très puissant et difficile à observer.
           </p>
-          <blockquote class="reveal">
-            « L'immense, l'infini, l'éternel : trois mots qui remplissent l'âme. »
-            <cite>Victor Hugo</cite>
-          </blockquote>
         </div>
       </section>
 
-      <section class="chapter epilogue" data-index="14" id="ch-14">
+      <section class="chapter film" data-index="15" id="ch-15">
+        <div class="film-frame">
+          <video
+            id="film-vid-2"
+            src="/vid2.mp4"
+            playsinline
+            preload="auto"
+            aria-label="Après le trou noir"
+          ></video>
+          <button class="film-play" type="button">Lancer avec le son</button>
+        </div>
+      </section>
+
+      <section class="chapter question" data-index="16" id="ch-16">
         <div class="chapter-inner center">
-          <p class="kicker reveal">14 — Épilogue</p>
-          <h2 class="display reveal">
-            Nous sommes<br /><em>poussière d'étoiles</em>
+          <p class="kicker reveal">16 — La question</p>
+          <h2 class="display question-title reveal">
+            Sommes-nous seuls dans l’Univers ou existe-t-il d’autres formes de vie sur d’autres planètes ?
           </h2>
-          <p class="lede reveal">
-            Le fer de votre sang, le calcium de vos os, l'oxygène de chaque souffle
-            ont été forgés au cœur d'étoiles mortes. Regarder le ciel,
-            ce n'est pas regarder ailleurs. C'est se souvenir.
-          </p>
-          <p class="end-mark reveal">COSMOS — Fin du voyage</p>
-          <button id="replay" class="replay reveal" type="button">Recommencer l'odyssée</button>
+        </div>
+      </section>
+
+      <section class="chapter film" data-index="17" id="ch-17">
+        <div class="film-frame">
+          <video
+            id="film-vid-3"
+            src="/vid3.mp4"
+            playsinline
+            preload="auto"
+            aria-label="Après la question"
+          ></video>
+          <button class="film-play" type="button">Lancer avec le son</button>
+        </div>
+      </section>
+
+      <section class="chapter film" data-index="18" id="ch-18">
+        <div class="film-frame">
+          <video
+            id="film-vid-4"
+            src="/vid4.mp4"
+            playsinline
+            preload="auto"
+            aria-label="Avant la fin"
+          ></video>
+          <button class="film-play" type="button">Lancer avec le son</button>
+        </div>
+      </section>
+
+      <section class="chapter film" data-index="19" id="ch-19">
+        <div class="film-frame">
+          <video
+            id="film-vid-end"
+            src="/end.mp4"
+            playsinline
+            preload="auto"
+            aria-label="Fin du voyage"
+          ></video>
+          <button class="film-play" type="button">Lancer avec le son</button>
+          <button id="replay" class="replay film-replay" type="button">Recommencer l'odyssée</button>
         </div>
       </section>
     </main>
